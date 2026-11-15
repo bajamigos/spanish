@@ -1,10 +1,10 @@
 // Cómo funciona · Vista previa: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=c6b013146d";
-import * as A from "./almacen.js?v=c6b013146d";
-import { DESHACER_MS, E, P, info, meta, poner, porId, verNoExiste } from "./app.js?v=c6b013146d";
-import { $, CATEGORIAS, KWIZIQ } from "./base.js?v=c6b013146d";
-import { ancho, esc, pct, plural, titulo, tono } from "./texto.js?v=c6b013146d";
-import { activarGrafica, hojaV, htmlGrafica } from "./acervo.js?v=c6b013146d";
+import * as N from "./nucleo.js?v=8e434227be";
+import * as A from "./almacen.js?v=8e434227be";
+import { DESHACER_MS, E, P, info, meta, poner, porId, verNoExiste } from "./app.js?v=8e434227be";
+import { $, CATEGORIAS, KWIZIQ } from "./base.js?v=8e434227be";
+import { ancho, esc, pct, plural, titulo, tono } from "./texto.js?v=8e434227be";
+import { activarGrafica, hojaV, htmlGrafica } from "./acervo.js?v=8e434227be";
 
 // ---------------------------------------------------------------- Cómo funciona (la ayuda, 16-Oct-2026)
 //
