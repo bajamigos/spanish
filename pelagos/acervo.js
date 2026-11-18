@@ -1,15 +1,15 @@
 // La lista de vocabulario · Tus podcasts: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=e76f313966";
-import * as A from "./almacen.js?v=e76f313966";
-import * as CL from "./clases.js?v=e76f313966";
-import * as PD from "./podcasts.js?v=e76f313966";
-import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=e76f313966";
-import { pararRepaso, repaso } from "./tutoras.js?v=e76f313966";
-import { $, MESES, NIVELES, vista } from "./base.js?v=e76f313966";
-import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=e76f313966";
-import { fechaTip } from "./tendencias.js?v=e76f313966";
-import { cerrarHoja } from "./ayuda.js?v=e76f313966";
-import { MESES_CORTOS } from "./mapas.js?v=e76f313966";
+import * as N from "./nucleo.js?v=1bcef70b1f";
+import * as A from "./almacen.js?v=1bcef70b1f";
+import * as CL from "./clases.js?v=1bcef70b1f";
+import * as PD from "./podcasts.js?v=1bcef70b1f";
+import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=1bcef70b1f";
+import { pararRepaso, repaso } from "./tutoras.js?v=1bcef70b1f";
+import { $, MESES, NIVELES, vista } from "./base.js?v=1bcef70b1f";
+import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=1bcef70b1f";
+import { fechaTip } from "./tendencias.js?v=1bcef70b1f";
+import { cerrarHoja } from "./ayuda.js?v=1bcef70b1f";
+import { MESES_CORTOS } from "./mapas.js?v=1bcef70b1f";
 
 // ---------------------------------------------------------------- La lista de vocabulario
 
@@ -17,9 +17,9 @@ let adelanto = null; function fijarAdelanto(v) { adelanto = v; }          // la 
 // El botón se escucha desde el documento: la página se puede volver a pintar sola (al guardar) y el botón cambia.
 
 const TANDA = 300;            // cuántas palabras se pintan de un jalón
-const ORDENES = [["fallo", "Falladas"], ["az", "A–Z"], ["toca", "Próximas"], ["nueva", "Nuevas"]];
+const ORDENES = [["nueva", "Nuevas"], ["fallo", "Falladas"], ["az", "A–Z"], ["toca", "Próximas"]];
 let lvBusca = "";             // lo que escribiste en el buscador
-let lvOrden = "fallo";
+let lvOrden = "nueva";        // de la más nueva a la más vieja (su pedido del 17-Nov-2026; antes «Falladas»)
 let lvAtascadas = false;      // el filtro «Atascadas» del Acervo
 let lvCuantas = TANDA;
 let lvAviso = null;           // la palabra que acabas de quitar, para poder deshacerlo
