@@ -734,10 +734,14 @@ export function tarjetasDelDia(paquete, estado, hoy = fechaLocal(new Date())) {
     if (s.quitada) continue;                 // la quitaste de tu vocabulario: ya no sale ni cuenta
     total++;
     if (!s.toca) nuevas.push(c.id);
-    else if (s.toca <= hoy) (s.fallada === hoy ? falladas : repasos).push({ id: c.id, toca: s.toca, ultima: s.ultima ? Date.parse(s.ultima) : 0 });
+    else if (s.toca <= hoy) (s.fallada === hoy ? falladas : repasos).push({ id: c.id, toca: s.toca, ultima: s.ultima ? Date.parse(s.ultima) : 0, escalon: s.escalon | 0, pct: aciertoDeTarjeta(s) });
     else if (s.ultima && fechaLocal(s.ultima) === hoy) hechasHoy++;
   }
-  repasos.sort((a, b) => (a.toca < b.toca ? -1 : a.toca > b.toca ? 1 : 0) || a.ultima - b.ultima || (a.id < b.id ? -1 : 1));
+  // Las difíciles primero (su pedido del 21-Nov-2026): la caja más baja y, entre iguales, la que más fallas. Así, si
+  // fallas una, todas las demás quedan de por medio antes de que vuelva (las falladas de hoy van al final).
+  // Antes iban por fecha, y las difíciles (caja de 1 día, vencidas ayer) salían al último.
+  const acierto = (r) => (r.pct === null || r.pct === undefined ? 101 : r.pct);
+  repasos.sort((a, b) => a.escalon - b.escalon || acierto(a) - acierto(b) || (a.toca < b.toca ? -1 : a.toca > b.toca ? 1 : 0) || a.ultima - b.ultima || (a.id < b.id ? -1 : 1));
   const caben = nuevas.slice(0, Math.max(0, NUEVAS_AL_DIA - nuevasHoy));
   falladas.sort((a, b) => a.ultima - b.ultima || (a.id < b.id ? -1 : 1));      // las que fallaste hoy van al final, la más vieja primero
   return {

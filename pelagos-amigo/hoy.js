@@ -1,8 +1,8 @@
 // Lo que te queda hoy: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=be8a7e5ec3";
-import { E, P } from "./app.js?v=be8a7e5ec3";
-import { esc, titulo } from "./texto.js?v=be8a7e5ec3";
-import { $ } from "./base.js?v=be8a7e5ec3";
+import * as N from "./nucleo.js?v=f1a0033ebe";
+import { E, P } from "./app.js?v=f1a0033ebe";
+import { esc, titulo } from "./texto.js?v=f1a0033ebe";
+import { $ } from "./base.js?v=f1a0033ebe";
 
 // ---------------------------------------------------------------- Lo que te queda hoy (su idea del 22-Oct-2026)
 // Su regla: rayitas para «este quiz» (la línea de arriba del quiz) y círculos para «hoy».

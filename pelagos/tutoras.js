@@ -1,13 +1,13 @@
 // Las tutoras · Repaso en audio: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=1bcef70b1f";
-import * as A from "./almacen.js?v=1bcef70b1f";
-import * as V from "./videos.js?v=1bcef70b1f";
-import * as NB from "./nube.js?v=1bcef70b1f";
-import { abrirPractica } from "./practica.js?v=1bcef70b1f";
-import { E, P, conFondo, esMovimiento, escenasPorSala, guardado, guardar, info, pintar, poner, porId, recalcular, verNoExiste } from "./app.js?v=1bcef70b1f";
-import { bancoPorTema, barra, cuando, entradas, esBajo, esc, pct, plural, titulo } from "./texto.js?v=1bcef70b1f";
-import { ambiente, mudo } from "./acervo.js?v=1bcef70b1f";
-import { $, NIVELES, vista } from "./base.js?v=1bcef70b1f";
+import * as N from "./nucleo.js?v=065ab45544";
+import * as A from "./almacen.js?v=065ab45544";
+import * as V from "./videos.js?v=065ab45544";
+import * as NB from "./nube.js?v=065ab45544";
+import { abrirPractica } from "./practica.js?v=065ab45544";
+import { E, P, conFondo, esMovimiento, escenasPorSala, guardado, guardar, info, pintar, poner, porId, recalcular, verNoExiste } from "./app.js?v=065ab45544";
+import { bancoPorTema, barra, cuando, entradas, esBajo, esc, pct, plural, titulo } from "./texto.js?v=065ab45544";
+import { ambiente, mudo } from "./acervo.js?v=065ab45544";
+import { $, NIVELES, vista } from "./base.js?v=065ab45544";
 
 // ---------------------------------------------------------------- Las tutoras
 
