@@ -1,15 +1,15 @@
 // La lista de vocabulario · Tus podcasts: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=065ab45544";
-import * as A from "./almacen.js?v=065ab45544";
-import * as CL from "./clases.js?v=065ab45544";
-import * as PD from "./podcasts.js?v=065ab45544";
-import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=065ab45544";
-import { pararRepaso, repaso } from "./tutoras.js?v=065ab45544";
-import { $, MESES, NIVELES, vista } from "./base.js?v=065ab45544";
-import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=065ab45544";
-import { fechaTip } from "./tendencias.js?v=065ab45544";
-import { cerrarHoja } from "./ayuda.js?v=065ab45544";
-import { MESES_CORTOS } from "./mapas.js?v=065ab45544";
+import * as N from "./nucleo.js?v=291e8c5011";
+import * as A from "./almacen.js?v=291e8c5011";
+import * as CL from "./clases.js?v=291e8c5011";
+import * as PD from "./podcasts.js?v=291e8c5011";
+import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=291e8c5011";
+import { pararRepaso, repaso } from "./tutoras.js?v=291e8c5011";
+import { $, MESES, NIVELES, vista } from "./base.js?v=291e8c5011";
+import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=291e8c5011";
+import { fechaTip } from "./tendencias.js?v=291e8c5011";
+import { cerrarHoja } from "./ayuda.js?v=291e8c5011";
+import { MESES_CORTOS } from "./mapas.js?v=291e8c5011";
 
 // ---------------------------------------------------------------- La lista de vocabulario
 
@@ -779,7 +779,9 @@ function verLista(o) {
   if (!o.conserva) { lvBusca = ""; lvCuantas = TANDA; lvAviso = null; }
   const hoy = N.fechaLocal(new Date());
   const todas = palabras();
-  const vivas = todas.filter((x) => !x.s.quitada), quitadas = todas.filter((x) => x.s.quitada).sort(alfabeto);
+  // Las borradas a prueba (de Worldsacross) no se listan como quitadas: las borraste para no volverlas a ver.
+  const vivas = todas.filter((x) => !x.s.quitada), quitadas = todas.filter((x) => x.s.quitada && !x.s.borrada).sort(alfabeto);
+  const aPrueba = N.palabrasAPrueba(P, E);
   const cuenta = [0, 0, 0, 0, 0, 0];
   let sinVer = 0;
   for (const x of vivas) { const k = colorTarjeta(x); if (k === null) sinVer++; else cuenta[k]++; }
@@ -803,6 +805,18 @@ function verLista(o) {
         <div class="jump uno"><button type="button" id="lvAtas" aria-pressed="${lvAtascadas}"${nAtas ? "" : " disabled"}>Atascadas (${nAtas})</button></div>
         ${!lvAviso || lvAviso.nueva ? "" : `<p class="small" id="lvAviso" role="status">Quitaste «${esc(lvAviso.texto)}». <button type="button" class="lk" id="lvDeshacer">Deshacer</button></p>`}
       </section>
+      ${aPrueba.length ? `
+      <section class="card" id="lvPrueba">
+        <h2 class="h2">Por aprobar</h2>
+        <p class="small">${plural(aPrueba.length, "palabra", "palabras")} de tus tutores en Worldsacross. Apruébalas para quedártelas o bórralas para no volverlas a ver.</p>
+        <ul class="waLista">${aPrueba.map((c0) => { const c = N.tarjetaVista(c0, E.tarjetas.get(c0.id)), o = c0.wa.original; return `
+          <li class="waFila">
+            <div class="waTxt"><span class="nm" lang="es-MX">${esc(c.reverso)}</span><span class="sm" lang="en">${esc(c.frente)}</span>
+            <span class="small">${c0.wa.clase ? "Clase del " + esc(diaLargo(c0.wa.clase)) : "Worldsacross"}${o && c0.wa.corregido ? ` · tu tutor escribió «${esc(o.termino)}»${o.explicacion ? ` (${esc(o.explicacion)})` : ""}` : ""}</span></div>
+            <div class="waBotones"><button type="button" class="ub" data-waok="${esc(c0.id)}">Aprobar</button><button type="button" class="ub" data-wano="${esc(c0.id)}">Borrar</button></div>
+          </li>`; }).join("")}</ul>
+        ${aPrueba.length > 1 ? `<div class="go"><button type="button" class="ub" id="waTodas">Aprobar todas</button></div>` : ""}
+      </section>` : ""}
       <section class="card" id="lvLista">
         <h2 class="sr">Tus palabras</h2>
         <p class="small" id="lvCuenta" role="status"></p>
@@ -854,6 +868,10 @@ function verLista(o) {
   }
   $("lvAtas").addEventListener("click", () => { lvAtascadas = !lvAtascadas; lvCuantas = TANDA; $("lvAtas").setAttribute("aria-pressed", String(lvAtascadas)); celdas(); });
   for (const b of vista.querySelectorAll("[data-devolver]")) b.addEventListener("click", () => quitarPalabra(b.dataset.devolver, false));
+  const decidir = (ids, t) => { for (const id of ids) A.apuntar({ t, id: N.nuevoId("wa"), tarjeta: id, cuando: new Date().toISOString() }); recalcular(); pintar({ conserva: true }); };
+  for (const b of vista.querySelectorAll("[data-waok]")) b.addEventListener("click", () => decidir([b.dataset.waok], "waOk"));
+  for (const b of vista.querySelectorAll("[data-wano]")) b.addEventListener("click", () => decidir([b.dataset.wano], "waNo"));
+  if ($("waTodas")) $("waTodas").addEventListener("click", () => decidir(aPrueba.map((c) => c.id), "waOk"));
   if ($("lvDeshacer")) $("lvDeshacer").addEventListener("click", () => quitarPalabra(lvAviso.id, false));
 }
 

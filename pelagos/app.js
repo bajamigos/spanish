@@ -1,22 +1,22 @@
 // Las páginas de Pelagos. Todo se arma en el navegador: no hay servidor propio.
-import * as N from "./nucleo.js?v=065ab45544";
-import * as A from "./almacen.js?v=065ab45544";
-import * as V from "./videos.js?v=065ab45544";
-import * as NB from "./nube.js?v=065ab45544";
-import * as CL from "./clases.js?v=065ab45544";
-import { abrirPractica } from "./practica.js?v=065ab45544";
-import * as F from "./fondo.js?v=065ab45544";
-import * as PD from "./podcasts.js?v=065ab45544";
-import { $, MESES, NIVELES, QUIZ, vista } from "./base.js?v=065ab45544";
-import { bancoPorTema, barra, botonTema, entradas, esBajo, esc, hueco, pct, plural, revisarVideos, tieneLoop, tieneVideo, titulo } from "./texto.js?v=065ab45544";
-import { abrirGrafica, abrirGraficaTema, abrirPalabra, activarLapices, adelanto, ambiente, bibModo, callarTodo, conectarAcervo, fijarAdelanto, fijarBibModo, fotoDeLaTarjeta, hojaV, mudo, podMinDe, portadaDelDia, renglonConLapiz, verAgregar, verClases, verLectura, verLista } from "./acervo.js?v=065ab45544";
-import { abrirGlosa, abrirHoja, ayudaLista, cerrarHoja, hoja, ponerSignoAyuda, verAyuda, verPaginaAyuda } from "./ayuda.js?v=065ab45544";
-import { acomodarBitacora, conectarMapas, tarjetaBitacora, verCalor, verMapa } from "./mapas.js?v=065ab45544";
-import { MESES_CHICOS, avanceNivel, conectarTendencias, curvaMini, curvaVocab, graficaVocab, mostrarClipPremio, prepararTendencias, refrescarMini, seccionTendencias, verBiblioteca, verNivel } from "./tendencias.js?v=065ab45544";
-import { EFECTO_MS, atlasEnQuiz, colorCss, conAtlasVisible, conectarAtlas, enPreguntaDe, estadoProyectado, fijarEnPreguntaDe, nivelDelPlan, nivelProy, pintarAtlasInicio, pintarAtlasQuiz, verFrase, verPregunta, verResultado } from "./atlas.js?v=065ab45544";
-import { leccionPintada, verLeccion } from "./leccion.js?v=065ab45544";
-import { avisoRepaso, botonesRepaso, callar, cerrarVideos, conectarTutoras, datosNube, empezarRepaso, enlaceNube, loopDeTutora, nombreCorto, nombreTutora, pararRepaso, repaso, tocarRepaso, tutoraDe, verTutora, verTutoras } from "./tutoras.js?v=065ab45544";
-import { circulosDeHoy, conectarHoy, moverNivel, panelExplica } from "./hoy.js?v=065ab45544";
+import * as N from "./nucleo.js?v=291e8c5011";
+import * as A from "./almacen.js?v=291e8c5011";
+import * as V from "./videos.js?v=291e8c5011";
+import * as NB from "./nube.js?v=291e8c5011";
+import * as CL from "./clases.js?v=291e8c5011";
+import { abrirPractica } from "./practica.js?v=291e8c5011";
+import * as F from "./fondo.js?v=291e8c5011";
+import * as PD from "./podcasts.js?v=291e8c5011";
+import { $, MESES, NIVELES, QUIZ, vista } from "./base.js?v=291e8c5011";
+import { bancoPorTema, barra, botonTema, entradas, esBajo, esc, hueco, pct, plural, revisarVideos, tieneLoop, tieneVideo, titulo } from "./texto.js?v=291e8c5011";
+import { abrirGrafica, abrirGraficaTema, abrirPalabra, activarLapices, adelanto, ambiente, bibModo, callarTodo, conectarAcervo, fijarAdelanto, fijarBibModo, fotoDeLaTarjeta, hojaV, mudo, podMinDe, portadaDelDia, renglonConLapiz, verAgregar, verClases, verLectura, verLista } from "./acervo.js?v=291e8c5011";
+import { abrirGlosa, abrirHoja, ayudaLista, cerrarHoja, hoja, ponerSignoAyuda, verAyuda, verPaginaAyuda } from "./ayuda.js?v=291e8c5011";
+import { acomodarBitacora, conectarMapas, tarjetaBitacora, verCalor, verMapa } from "./mapas.js?v=291e8c5011";
+import { MESES_CHICOS, avanceNivel, conectarTendencias, curvaMini, curvaVocab, graficaVocab, mostrarClipPremio, prepararTendencias, refrescarMini, seccionTendencias, verBiblioteca, verNivel } from "./tendencias.js?v=291e8c5011";
+import { EFECTO_MS, atlasEnQuiz, colorCss, conAtlasVisible, conectarAtlas, enPreguntaDe, estadoProyectado, fijarEnPreguntaDe, nivelDelPlan, nivelProy, pintarAtlasInicio, pintarAtlasQuiz, verFrase, verPregunta, verResultado } from "./atlas.js?v=291e8c5011";
+import { leccionPintada, verLeccion } from "./leccion.js?v=291e8c5011";
+import { avisoRepaso, botonesRepaso, callar, cerrarVideos, conectarTutoras, datosNube, empezarRepaso, enlaceNube, loopDeTutora, nombreCorto, nombreTutora, pararRepaso, repaso, tocarRepaso, tutoraDe, verTutora, verTutoras } from "./tutoras.js?v=291e8c5011";
+import { circulosDeHoy, conectarHoy, moverNivel, panelExplica } from "./hoy.js?v=291e8c5011";
 // ---- (base.js) el atajo $, la vista y los nombres fijos
 // ---------------------------------------------------------------- Lo que la página sabe
 
@@ -50,6 +50,7 @@ function ponerPaquete(paquete) {
 }
 function recalcular() {
   if (!P) return;
+  P.palabrasWA = A.palabrasWA();                         // las palabras de Worldsacross a prueba (3-Dic-2026)
   E = N.calcular(P, A.sucesos());
   tarjetas = new Map(mazo().map((c) => [c.id, c]));       // con las que agregaste a mano
 }
@@ -829,6 +830,17 @@ vista.addEventListener("click", (ev) => {
  * Sale una tarjeta a la vez: el frente en inglés. Lo dices en español, tocas en cualquier parte para ver
  * la respuesta y te calificas con «Mal» o «Bien», que están siempre en el mismo lugar. Al calificar sale la siguiente.
  */
+/** La franja «A prueba» de una palabra de Worldsacross (3-Dic-2026): de qué clase viene y, ya destapada, Aprobar o Borrar. */
+function bandaPrueba(c, s) {
+  if (!c.wa || !s || !s.prueba) return "";
+  const o = c.wa.original, de = c.wa.clase ? `de tu clase del ${diaLargo(c.wa.clase)}` : "de Worldsacross";
+  const tutor = o && c.wa.corregido ? `<p class="small waOrig">Tu tutor escribió: «${esc(o.termino)}»${o.explicacion ? ` · ${esc(o.explicacion)}` : ""}. Andrea la corrigió.</p>` : "";
+  return `<div class="waBanda" id="waBanda">
+    <p class="waEtq"><span class="waChip">A prueba</span> ${de}</p>
+    <div id="waDecide" hidden>${tutor}<div class="waBotones" role="group" aria-label="¿Te la quedas?"><button type="button" class="ub" id="waOk">Aprobar</button><button type="button" class="ub" id="waNo">Borrar</button></div><p class="small">Si la quieres cambiar, toca el lápiz.</p></div>
+  </div>`;
+}
+
 function verTarjetas(o) {
   if (o.conserva && enTarjetaDe) { fijarEnPregunta(true); return; }
   const hoy = N.fechaLocal(new Date());
@@ -895,6 +907,7 @@ function verTarjetas(o) {
       </div>
       ${desTj && desTj !== "<span></span>" ? `<div class="qaDeshacer">${desTj}</div>` : ""}
     </header>
+    ${bandaPrueba(c, antes)}
     <div class="tjZona">
       <p class="tjToca" id="tjToca">Toca para ver la respuesta</p>
       <div class="tjBotones" id="tjBotones" role="group" aria-label="¿La supiste?" hidden><button type="button" class="ub" id="jMal">Mal</button><button type="button" class="ub" id="jBien">Bien</button><button type="button" class="ub" id="jFacil" aria-label="Fácil: a 30 días">Fácil<small>30 días</small></button></div>
@@ -919,6 +932,7 @@ function verTarjetas(o) {
     $("tjResp").hidden = false;
     $("tjToca").hidden = true;
     $("tjBotones").hidden = false;
+    if ($("waDecide")) $("waDecide").hidden = false;
     $("tjAviso").textContent = "¿La supiste?";
     vista.querySelector('.tjh [data-lapiz="frente"]').hidden = false;
     $("tjResp").focus({ preventScroll: true });
@@ -947,6 +961,18 @@ function verTarjetas(o) {
   // Los lápices: el del inglés sale hasta que destapas, para no tocarlo sin querer antes de pensar la respuesta.
   vista.querySelector('.tjh [data-lapiz="frente"]').hidden = true;
   activarLapices(vista.querySelector(".tjh"), c.id, () => {});
+  // A prueba (3-Dic-2026): Aprobar la deja como cualquier otra; Borrar la quita para siempre y pasa a la siguiente.
+  if ($("waOk")) $("waOk").addEventListener("click", () => {
+    A.apuntar({ t: "waOk", id: N.nuevoId("wa"), tarjeta: c.id, cuando: new Date().toISOString() });
+    recalcular();
+    $("waBanda").innerHTML = '<p class="waEtq" role="status">Aprobada. Ya es parte de tu vocabulario.</p>';
+  });
+  if ($("waNo")) $("waNo").addEventListener("click", () => {
+    A.apuntar({ t: "waNo", id: N.nuevoId("wa"), tarjeta: c.id, cuando: new Date().toISOString() });
+    recalcular();
+    enTarjetaDe = null;
+    pintar();
+  });
   $("jBien").addEventListener("click", () => calificar(true));
   $("jMal").addEventListener("click", () => calificar(false));
   $("jFacil").addEventListener("click", () => calificar(true, false, true));

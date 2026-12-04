@@ -270,7 +270,16 @@ export function ordenar(sucesos) {
  * Los de un tipo que no conoce los salta, así una versión vieja de la página no se rompe con sucesos nuevos.
  * Devuelve { temas, kwizzes, retiradas, ultimaVez, respuestas, parametros, tarjetas… }.
  */
-export function calcular(paquete, sucesos) {
+/**
+ * La huella de una palabra en español (3-Dic-2026): para saber si una palabra de Worldsacross ya la tienes.
+ * Respeta los acentos («papa» no es «papá») y solo ignora mayúsculas y espacios de más («Grasoso» = «grasoso»).
+ */
+export function huellaPalabra(texto) {
+  return typeof texto === "string" ? texto.normalize("NFC").toLocaleLowerCase("es").replace(/\s+/g, " ").trim() : "";
+}
+
+export function calcular(paquete, sucesos, palabras = null) {
+  if (palabras === null) palabras = paquete.palabrasWA || null;       // la página se las pone al paquete al recalcular
   const parametros = {
     decaimiento: paquete.meta?.decaimiento ?? DECAIMIENTO,
     pesoArranque: paquete.meta?.peso_arranque ?? PESO_ARRANQUE,
@@ -308,6 +317,20 @@ export function calcular(paquete, sucesos) {
     });
   }
   const agregadas = [];
+  // Las palabras de Worldsacross (tablero/palabras.json, 3-Dic-2026): entran «a prueba» hasta que las apruebas
+  // («waOk») o las borras («waNo»). Una que ya tienes (misma huella en español) no entra; una borrada se queda borrada.
+  const huellas = new Set((paquete.tarjetas || []).map((c) => huellaPalabra(c.reverso)));
+  const textoWA = (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, TEXTO_MAX) : "");
+  for (const p of palabras && Array.isArray(palabras.palabras) ? palabras.palabras : []) {
+    if (!p || typeof p.id !== "string" || !/^wa-[A-Za-z0-9_-]{1,40}$/.test(p.id) || tarjetas.has(p.id)) continue;
+    const es = textoWA(p.es), en = textoWA(p.en), h = huellaPalabra(es);
+    if (!es || !en || huellas.has(h)) continue;
+    huellas.add(h);
+    const clase = typeof p.clase === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.clase) ? p.clase : null;
+    const original = p.original && typeof p.original === "object" ? { termino: textoWA(p.original.termino), explicacion: textoWA(p.original.explicacion) } : null;
+    agregadas.push({ id: p.id, mazo: "Worldsacross", frente: en, reverso: es, agregada: clase, wa: { clase, original, corregido: !!p.corregido } });
+    tarjetas.set(p.id, { escalon: 0, toca: null, traia: false, n: 0, nr: 0, bien: 0, primera: null, ultima: null, fallada: null, historia: [], baseN: 0, baseBien: 0, quitada: false, cambio: null, prueba: true });
+  }
   let reinicioTj = 0;
   let sinArranque = false;     // true: ningún tema trae su porcentaje de Kwiziq; solo cuenta lo que contestas aquí          // cuándo reiniciaste tu vocabulario, o 0        // las tarjetas que agregaste a mano: no vienen en el contenido, viven en tus sucesos
   const porVer = new Map();    // estrenos que tocaste en la Biblioteca para verlos: «tv:123» o «movie:456» -> cuándo; «porver» con quitar los saca
@@ -371,6 +394,10 @@ export function calcular(paquete, sucesos) {
       if (typeof e.tarjeta !== "string" || !/^[A-Za-z0-9_-]{1,40}$/.test(e.tarjeta) || tarjetas.has(e.tarjeta) || !texto || !texto.frente || !texto.reverso) continue;
       agregadas.push({ id: e.tarjeta, mazo: "A mano", frente: texto.frente, reverso: texto.reverso, agregada: fechaLocal(e.cuando) });
       tarjetas.set(e.tarjeta, { escalon: 0, toca: null, traia: false, n: 0, nr: 0, bien: 0, primera: null, ultima: null, fallada: null, historia: [], baseN: 0, baseBien: 0, quitada: false, cambio: null });
+    } else if (e.t === "waOk" || e.t === "waNo") {
+      // Una palabra de Worldsacross a prueba: aprobada se queda como cualquier otra; borrada ya no sale.
+      const c = tarjetas.get(e.tarjeta);
+      if (c && c.prueba !== undefined) { c.prueba = false; if (e.t === "waNo") { c.quitada = true; c.borrada = true; } else c.aprobada = true; }
     } else if (e.t === "tjq") {
       const c = tarjetas.get(e.tarjeta);
       if (c) c.quitada = !(e.quitar === 0 || e.quitar === false);        // quitar: 0 la devuelve
@@ -725,7 +752,7 @@ export function kwizzesDelDia(estado, dia = fechaLocal(new Date())) {
  * Devuelve { pendientes: [id…], repasos, nuevas, hechasHoy, total }. «pendientes» va en el orden en que salen.
  */
 export function tarjetasDelDia(paquete, estado, hoy = fechaLocal(new Date())) {
-  const repasos = [], nuevas = [], falladas = [];
+  const repasos = [], nuevas = [], falladas = [], aPrueba = [];       // aPrueba: las de Worldsacross sin decidir, antes que las demás nuevas
   let hechasHoy = 0, nuevasHoy = 0, total = 0;
   for (const c of mazo(paquete, estado)) {
     const s = estado.tarjetas && estado.tarjetas.get(c.id);
@@ -733,7 +760,7 @@ export function tarjetasDelDia(paquete, estado, hoy = fechaLocal(new Date())) {
     if (s.primera && !s.traia && fechaLocal(s.primera) === hoy) nuevasHoy++;
     if (s.quitada) continue;                 // la quitaste de tu vocabulario: ya no sale ni cuenta
     total++;
-    if (!s.toca) nuevas.push(c.id);
+    if (!s.toca) (s.prueba ? aPrueba : nuevas).push(c.id);
     else if (s.toca <= hoy) (s.fallada === hoy ? falladas : repasos).push({ id: c.id, toca: s.toca, ultima: s.ultima ? Date.parse(s.ultima) : 0, escalon: s.escalon | 0, pct: aciertoDeTarjeta(s) });
     else if (s.ultima && fechaLocal(s.ultima) === hoy) hechasHoy++;
   }
@@ -742,7 +769,7 @@ export function tarjetasDelDia(paquete, estado, hoy = fechaLocal(new Date())) {
   // Antes iban por fecha, y las difíciles (caja de 1 día, vencidas ayer) salían al último.
   const acierto = (r) => (r.pct === null || r.pct === undefined ? 101 : r.pct);
   repasos.sort((a, b) => a.escalon - b.escalon || acierto(a) - acierto(b) || (a.toca < b.toca ? -1 : a.toca > b.toca ? 1 : 0) || a.ultima - b.ultima || (a.id < b.id ? -1 : 1));
-  const caben = nuevas.slice(0, Math.max(0, NUEVAS_AL_DIA - nuevasHoy));
+  const caben = [...aPrueba, ...nuevas].slice(0, Math.max(0, NUEVAS_AL_DIA - nuevasHoy));
   falladas.sort((a, b) => a.ultima - b.ultima || (a.id < b.id ? -1 : 1));      // las que fallaste hoy van al final, la más vieja primero
   return {
     pendientes: [...repasos.map((r) => r.id), ...caben, ...falladas.map((r) => r.id)], repasos: repasos.length + falladas.length, nuevas: caben.length, hechasHoy, total,
@@ -1548,4 +1575,10 @@ export function semanaNivel(paquete, sucesos, hoy, nivel, memo = new Map()) {
 /** Cuántos aciertos le faltan hoy a una tarjeta que fallaste hoy (2, 1 o 0). Mañana la deuda ya no cuenta (25-Oct-2026). */
 export function debeTarjeta(s, hoy = fechaLocal(new Date())) {
   return s && s.fallada === hoy ? Math.max(0, s.debe || 0) : 0;
+}
+
+/** Las palabras de Worldsacross que todavía están a prueba (3-Dic-2026), de la más nueva a la más vieja. */
+export function palabrasAPrueba(paquete, estado) {
+  return mazo(paquete, estado).filter((c) => { const s = estado.tarjetas.get(c.id); return c.wa && s && s.prueba && !s.quitada; })
+    .sort((a, b) => ((b.agregada || "") < (a.agregada || "") ? -1 : (b.agregada || "") > (a.agregada || "") ? 1 : 0));
 }

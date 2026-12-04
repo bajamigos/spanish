@@ -1439,3 +1439,19 @@ body:not(.qaQuiz) .vista > p:first-child, body:not(.qaQuiz) .vista > nav:first-c
 .podRueda .podAtras { left: 2%; width: 27%; height: 32%; }
 .podRueda .podAdelante { right: 2%; width: 27%; height: 32%; }
 .podRueda .podCentro { inset: 31.5%; font-size: clamp(26px, calc(var(--ipW) * .08), 36px); }
+
+/* Palabras de Worldsacross a prueba (3-Dic-2026): la franja del quiz y «Por aprobar» en el Acervo. */
+.waBanda { position: fixed; z-index: 4; left: 50%; bottom: calc(15vh + 44px); bottom: calc(15svh + 44px); width: min(calc(100% - 32px), 408px); transform: translateX(-50%); padding: 8px 12px; background: var(--card); border: 1.5px dashed var(--b3); border-radius: 12px; }
+.waEtq { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.waChip { display: inline-block; padding: 1px 8px; margin-right: 4px; border-radius: 999px; background: var(--b3); color: #fff; font-size: 13px; font-weight: 700; }
+.waOrig { margin: 6px 0 0; }
+.waBotones { display: flex; gap: 8px; margin-top: 8px; }
+.waBotones .ub { flex: 1; min-height: 44px; font-weight: 700; }
+.waBotones [data-wano], #waNo { border-color: var(--no); color: var(--no); }
+.waBotones [data-waok], #waOk { border-color: var(--si); color: var(--si); }
+.waLista { list-style: none; margin: 8px 0 0; padding: 0; }
+.waFila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--line, rgba(0,0,0,.08)); }
+.waFila:first-child { border-top: 0; }
+.waTxt { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; min-width: 0; }
+.waTxt .nm { font-weight: 700; font-size: 17px; }
+.waFila .waBotones { margin-top: 0; flex: 0 0 auto; }

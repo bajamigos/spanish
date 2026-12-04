@@ -1,11 +1,11 @@
 // Texto: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=f1a0033ebe";
-import * as A from "./almacen.js?v=f1a0033ebe";
-import * as V from "./videos.js?v=f1a0033ebe";
-import { E, ICONO_BOCINA, ICONO_NO, ICONO_SI, P, info, meta, pintar, porId } from "./app.js?v=f1a0033ebe";
-import { MESES, SECCIONES } from "./base.js?v=f1a0033ebe";
-import { nombreCorto, repaso, tutoraDe } from "./tutoras.js?v=f1a0033ebe";
-import { mudo } from "./acervo.js?v=f1a0033ebe";
+import * as N from "./nucleo.js?v=54a9a51c22";
+import * as A from "./almacen.js?v=54a9a51c22";
+import * as V from "./videos.js?v=54a9a51c22";
+import { E, ICONO_BOCINA, ICONO_NO, ICONO_SI, P, info, meta, pintar, porId } from "./app.js?v=54a9a51c22";
+import { MESES, SECCIONES } from "./base.js?v=54a9a51c22";
+import { nombreCorto, repaso, tutoraDe } from "./tutoras.js?v=54a9a51c22";
+import { mudo } from "./acervo.js?v=54a9a51c22";
 
 // ---------------------------------------------------------------- Texto
 

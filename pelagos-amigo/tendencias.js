@@ -1,13 +1,13 @@
 // Tus tendencias: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=f1a0033ebe";
-import * as A from "./almacen.js?v=f1a0033ebe";
-import * as V from "./videos.js?v=f1a0033ebe";
-import * as F from "./fondo.js?v=f1a0033ebe";
-import { E, P, botonNivel, conFondo, info, ir, meta, poner, porId, resumenNiveles, verNoExiste, videoDeTutora } from "./app.js?v=f1a0033ebe";
-import { $, CATEGORIAS, NIVELES, vista } from "./base.js?v=f1a0033ebe";
-import { bancoPorTema, botonTema, entradas, esBajo, esc, marcas, plural, revisarVideos, temasAtascadosAhora, titulo } from "./texto.js?v=f1a0033ebe";
-import { nombreTutora, tutoraDe } from "./tutoras.js?v=f1a0033ebe";
-import { mudo, palabras, paraBuscar } from "./acervo.js?v=f1a0033ebe";
+import * as N from "./nucleo.js?v=54a9a51c22";
+import * as A from "./almacen.js?v=54a9a51c22";
+import * as V from "./videos.js?v=54a9a51c22";
+import * as F from "./fondo.js?v=54a9a51c22";
+import { E, P, botonNivel, conFondo, info, ir, meta, poner, porId, resumenNiveles, verNoExiste, videoDeTutora } from "./app.js?v=54a9a51c22";
+import { $, CATEGORIAS, NIVELES, vista } from "./base.js?v=54a9a51c22";
+import { bancoPorTema, botonTema, entradas, esBajo, esc, marcas, plural, revisarVideos, temasAtascadosAhora, titulo } from "./texto.js?v=54a9a51c22";
+import { nombreTutora, tutoraDe } from "./tutoras.js?v=54a9a51c22";
+import { mudo, palabras, paraBuscar } from "./acervo.js?v=54a9a51c22";
 
 // ---------------------------------------------------------------- Tus tendencias (Tablero, 16-Oct-2026)
 // En lugar del promedio por nivel, que casi no se mueve: lo que subió y bajó en los últimos 7 días,

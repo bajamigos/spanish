@@ -1,11 +1,11 @@
 // El mapa de árbol · El mapa de calor: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=065ab45544";
-import * as A from "./almacen.js?v=065ab45544";
-import { $, CATEGORIAS, CATEGORIAS_CORTAS, NIVELES, vista } from "./base.js?v=065ab45544";
-import { E, P, diaLargo, fondoDelDia, guardado, guardar, info, pintar, poner, tarjetas } from "./app.js?v=065ab45544";
-import { tonoDe } from "./atlas.js?v=065ab45544";
-import { ancho, entradas, esc, fecha, hueco, pct, plural, titulo } from "./texto.js?v=065ab45544";
-import { granTotal } from "./acervo.js?v=065ab45544";
+import * as N from "./nucleo.js?v=291e8c5011";
+import * as A from "./almacen.js?v=291e8c5011";
+import { $, CATEGORIAS, CATEGORIAS_CORTAS, NIVELES, vista } from "./base.js?v=291e8c5011";
+import { E, P, diaLargo, fondoDelDia, guardado, guardar, info, pintar, poner, tarjetas } from "./app.js?v=291e8c5011";
+import { tonoDe } from "./atlas.js?v=291e8c5011";
+import { ancho, entradas, esc, fecha, hueco, pct, plural, titulo } from "./texto.js?v=291e8c5011";
+import { granTotal } from "./acervo.js?v=291e8c5011";
 
 // ---------------------------------------------------------------- El mapa de árbol
 
