@@ -1,13 +1,13 @@
 // El Atlas en el quiz: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=ec62589ec4";
-import * as A from "./almacen.js?v=ec62589ec4";
-import { ambiente, juegoDeFotos } from "./acervo.js?v=ec62589ec4";
-import { DESHACER_MS, E, LOGO, P, arrancar, cargarVideosFondo, conCuadro, conFondo, esperarLoopDePregunta, etiquetaMovimiento, fijarEnPregunta, fijarTeclas, fondoDelKwiz, guardado, guardar, imagenDeArriba, info, ir, lineaDeGramatica, loopDePregunta, nivelDeTema, pintar, poner, porId, preguntas, recalcular, sinMovimiento, verNoExiste } from "./app.js?v=ec62589ec4";
-import { $, CATEGORIAS, CATEGORIAS_CORTAS, QUIZ, TIPOS_KWIZ, vista } from "./base.js?v=ec62589ec4";
-import { barra, cuando, esBajo, esc, fecha, hueco, pct, plural, titulo } from "./texto.js?v=ec62589ec4";
-import { circulosDeHoy, moverNivel, panelExplica } from "./hoy.js?v=ec62589ec4";
-import { refrescarMini } from "./tendencias.js?v=ec62589ec4";
-import { empezarRepaso, tutoraDe } from "./tutoras.js?v=ec62589ec4";
+import * as N from "./nucleo.js?v=0073cff531";
+import * as A from "./almacen.js?v=0073cff531";
+import { ambiente, juegoDeFotos } from "./acervo.js?v=0073cff531";
+import { DESHACER_MS, E, LOGO, P, arrancar, cargarVideosFondo, conCuadro, conFondo, esperarLoopDePregunta, etiquetaMovimiento, fijarEnPregunta, fijarTeclas, fondoDelKwiz, guardado, guardar, imagenDeArriba, info, ir, lineaDeGramatica, loopDePregunta, nivelDeTema, pintar, poner, porId, preguntas, recalcular, sinMovimiento, verNoExiste } from "./app.js?v=0073cff531";
+import { $, CATEGORIAS, CATEGORIAS_CORTAS, QUIZ, TIPOS_KWIZ, vista } from "./base.js?v=0073cff531";
+import { barra, cuando, esBajo, esc, fecha, hueco, pct, plural, titulo } from "./texto.js?v=0073cff531";
+import { circulosDeHoy, moverNivel, panelExplica } from "./hoy.js?v=0073cff531";
+import { refrescarMini } from "./tendencias.js?v=0073cff531";
+import { empezarRepaso, tutoraDe } from "./tutoras.js?v=0073cff531";
 
 // ---------------------------------------------------------------- El Atlas en el quiz (su idea del 25-Oct-2026)
 // En Limpio, arriba de cada pregunta: todos los temas del nivel en chiquito, con el mismo acomodo del Atlas (por tipo y

@@ -1,15 +1,15 @@
 // La lista de vocabulario · Tus podcasts: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=0923999511";
-import * as A from "./almacen.js?v=0923999511";
-import * as CL from "./clases.js?v=0923999511";
-import * as PD from "./podcasts.js?v=0923999511";
-import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=0923999511";
-import { pararRepaso, repaso } from "./tutoras.js?v=0923999511";
-import { $, MESES, NIVELES, vista } from "./base.js?v=0923999511";
-import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=0923999511";
-import { fechaTip } from "./tendencias.js?v=0923999511";
-import { cerrarHoja } from "./ayuda.js?v=0923999511";
-import { MESES_CORTOS } from "./mapas.js?v=0923999511";
+import * as N from "./nucleo.js?v=1881e85233";
+import * as A from "./almacen.js?v=1881e85233";
+import * as CL from "./clases.js?v=1881e85233";
+import * as PD from "./podcasts.js?v=1881e85233";
+import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=1881e85233";
+import { pararRepaso, repaso } from "./tutoras.js?v=1881e85233";
+import { $, MESES, NIVELES, vista } from "./base.js?v=1881e85233";
+import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=1881e85233";
+import { fechaTip } from "./tendencias.js?v=1881e85233";
+import { cerrarHoja } from "./ayuda.js?v=1881e85233";
+import { MESES_CORTOS } from "./mapas.js?v=1881e85233";
 
 // ---------------------------------------------------------------- La lista de vocabulario
 
