@@ -1455,3 +1455,7 @@ body:not(.qaQuiz) .vista > p:first-child, body:not(.qaQuiz) .vista > nav:first-c
 .waTxt { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; min-width: 0; }
 .waTxt .nm { font-weight: 700; font-size: 17px; }
 .waFila .waBotones { margin-top: 0; flex: 0 0 auto; }
+/* Tus totales de Worldsacross, abajo en Clases (3-Dic-2026). */
+.clTotRejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
+.clTot { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,.10); }
+.clTot b { font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; }

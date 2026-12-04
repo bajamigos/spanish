@@ -9,7 +9,7 @@
 // - Lo que contestas entra primero a una fila en este aparato y de ahí sube.
 //   Sin internet, la fila espera y sube sola cuando vuelve.
 // - La llave vive solo en este navegador y solo viaja a la dirección de CONFIG.api.
-import { CONFIG } from "./config.js?v=291e8c5011";
+import { CONFIG } from "./config.js?v=0923999511";
 
 // ---- El modo amigo (24-Oct-2026): una vitrina pública de Pelagos para enseñársela a un amigo.
 // Sin llave y sin GitHub: lo que la página leería del repositorio lo lee de archivos que vienen junto a ella
@@ -31,6 +31,9 @@ const RUTA_ENLACES = "tablero/enlaces.json";
 // Worldsacross» y solo se agregan, nunca se borran: así una palabra que ya borraste no vuelve a entrar. Solo se lee.
 // Forma: { "version": 1, "palabras": [ { "id": "wa-…", "es", "en", "clase", "original": { "termino", "explicacion" }, "corregido" } ] }.
 const RUTA_PALABRAS = "tablero/palabras.json";
+// Tus totales de Worldsacross (3-Dic-2026), para la tarjeta de abajo en Clases. Los escribe cada noche la tarea
+// «Palabras de Worldsacross (conector)» con get-my-progress. Forma: { "version": 1, "leido": "<ISO>", "clases", "horas", "tutores" }.
+const RUTA_PROGRESO = "tablero/progreso.json";
 // El historial de tus clases (24-Oct-2026): clases.json solo trae la última semana; este archivo guarda todas las
 // terminadas para la Bitácora. Forma: { "version": 1, "clases": [ { "inicio", "tutor", "min" } ] }. Solo se lee.
 const RUTA_HISTORIAL = "tablero/clases-historial.json";
@@ -309,6 +312,7 @@ export async function salir() {
   lecturaActual = null;
   enlacesActual = null;
   palabrasActual = null;
+  progresoActual = null;
   historialActual = null;
   podcastsActual = null;
   for (const u of fotosVivas.values()) u.then((x) => x && URL.revokeObjectURL(x)).catch(() => {});
@@ -341,7 +345,7 @@ let tableroActual = null;       // { sha, datos }: el tablero del día, tal como
 /** El tablero del día tal como está en el repositorio, o null. La forma la revisa quien lo usa. */
 export function tablero() { return tableroActual ? alDia("tablero", tableroActual.datos) : null; }
 /** Cambia cuando llega un tablero nuevo o unas clases nuevas: con eso la página sabe que tiene que volver a pintarse. */
-export function huellaTablero() { return (tableroActual ? tableroActual.sha : "") + "|" + (clasesActual ? clasesActual.sha : "") + "|" + (lecturaActual ? lecturaActual.sha : "") + "|" + (enlacesActual ? enlacesActual.sha : "") + "|" + (palabrasActual ? palabrasActual.sha : "") + "|" + (historialActual ? historialActual.sha : "") + "|" + (podcastsActual ? podcastsActual.sha : ""); }
+export function huellaTablero() { return (tableroActual ? tableroActual.sha : "") + "|" + (clasesActual ? clasesActual.sha : "") + "|" + (lecturaActual ? lecturaActual.sha : "") + "|" + (enlacesActual ? enlacesActual.sha : "") + "|" + (palabrasActual ? palabrasActual.sha : "") + "|" + (progresoActual ? progresoActual.sha : "") + "|" + (historialActual ? historialActual.sha : "") + "|" + (podcastsActual ? podcastsActual.sha : ""); }
 let lecturaActual = null;       // { sha, datos }: tu registro de lectura, tal como llegó
 /** Tu registro de lectura tal como está en el repositorio, o null. La forma la revisa quien lo usa. */
 export function lectura() { return lecturaActual ? lecturaActual.datos : null; }
@@ -349,6 +353,8 @@ let enlacesActual = null;       // { sha, datos }: los enlaces del repaso y la p
 export function enlacesDeClases() { return enlacesActual ? enlacesActual.datos : null; }
 let palabrasActual = null;      // { sha, datos }: las palabras de Worldsacross (tablero/palabras.json)
 export function palabrasWA() { return palabrasActual ? palabrasActual.datos : null; }
+let progresoActual = null;      // { sha, datos }: tus totales de Worldsacross (tablero/progreso.json)
+export function progresoWA() { return progresoActual ? progresoActual.datos : null; }
 let historialActual = null;     // { sha, datos }: todas tus clases terminadas (para la Bitácora)
 export function historialDeClases() { return historialActual ? historialActual.datos : null; }
 let podcastsActual = null;      // { sha, datos }: minutos de podcasts en español por día, de Pocket Casts
@@ -408,6 +414,8 @@ export async function cargarLocal() {
   enlacesActual = en && typeof en.sha === "string" && en.datos && typeof en.datos === "object" ? en : null;
   const pw = await kvLeer("palabras");
   palabrasActual = pw && typeof pw.sha === "string" && pw.datos && typeof pw.datos === "object" ? pw : null;
+  const pg = await kvLeer("progreso");
+  progresoActual = pg && typeof pg.sha === "string" && pg.datos && typeof pg.datos === "object" ? pg : null;
   const hi = await kvLeer("historial");
   historialActual = hi && typeof hi.sha === "string" && hi.datos && typeof hi.datos === "object" ? hi : null;
   const pc = await kvLeer("podcastsdias");
@@ -442,7 +450,7 @@ export function sincronizar() {
       else throw new Fallo("github", "GitHub contestó algo raro (" + r.status + ").", r.status);
 
       const t = await api(REPO + "/git/trees/" + encodeURIComponent(CONFIG.ramaAvance) + "?recursive=1");
-      let arbol = [], hojaTablero = null, hojaClases = null, hojaLectura = null, hojaEnlaces = null, hojaPalabras = null, hojaHistorial = null, hojaPodcasts = null;
+      let arbol = [], hojaTablero = null, hojaClases = null, hojaLectura = null, hojaEnlaces = null, hojaPalabras = null, hojaProgreso = null, hojaHistorial = null, hojaPodcasts = null;
       if (t.ok) {
         const blobs = ((await t.json()).tree || []).filter((x) => x.type === "blob");
         arbol = blobs.filter((x) => RUTA_SUCESOS.test(x.path));
@@ -451,6 +459,7 @@ export function sincronizar() {
         hojaLectura = blobs.find((x) => x.path === RUTA_LECTURA) || null;
         hojaEnlaces = blobs.find((x) => x.path === RUTA_ENLACES) || null;
         hojaPalabras = blobs.find((x) => x.path === RUTA_PALABRAS) || null;
+        hojaProgreso = blobs.find((x) => x.path === RUTA_PROGRESO) || null;
         hojaHistorial = blobs.find((x) => x.path === RUTA_HISTORIAL) || null;
         hojaPodcasts = blobs.find((x) => x.path === RUTA_PODCASTS) || null;
         conLoop = new Set(blobs.map((x) => RUTA_LOOP.exec(x.path)).filter(Boolean).map((m) => Number(m[1])));
@@ -534,6 +543,20 @@ export function sincronizar() {
           if (b.ok) {
             const datos = JSON.parse(await b.text());
             if (datos && typeof datos === "object") { palabrasActual = { sha: hojaPalabras.sha, datos }; await kvPoner("palabras", palabrasActual); }
+          }
+        } catch (e) {
+          if (e instanceof Fallo && e.tipo === "llave") throw e;
+        }
+      }
+      // Tus totales de Worldsacross, igual.
+      if (!hojaProgreso) {
+        if (t.ok && progresoActual) { progresoActual = null; await kvQuitar("progreso"); }
+      } else if (!progresoActual || progresoActual.sha !== hojaProgreso.sha) {
+        try {
+          const b = await api(REPO + "/git/blobs/" + encodeURIComponent(hojaProgreso.sha), { crudo: true });
+          if (b.ok) {
+            const datos = JSON.parse(await b.text());
+            if (datos && typeof datos === "object") { progresoActual = { sha: hojaProgreso.sha, datos }; await kvPoner("progreso", progresoActual); }
           }
         } catch (e) {
           if (e instanceof Fallo && e.tipo === "llave") throw e;

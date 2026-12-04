@@ -30,7 +30,7 @@
 //   siguiente corrida (a los 10, 25, 40 o 55), revisa en Worldsacross las horas que le quedan a ese día (de 8 am a 4 pm,
 //   unos diez minutos) y lo contesta en clases.json: "huecosPedidos": [ { "id": "ph-…", "estado": "hecho" | "no se pudo",
 //   "nota": "…", "contestado": "…" } ], con los «libres» de ese día ya al día. Mientras tanto el día dice «Revisando…».
-import * as A from "./almacen.js?v=291e8c5011";
+import * as A from "./almacen.js?v=0923999511";
 
 export const HORA0 = 6, HORA1 = 21, PX = 56;      // la cuadrícula: de 6 am a 9 pm, 56 px por hora
 const ATRAS = 7, ADELANTE = 13;                    // hasta dónde se puede deslizar, en días desde hoy
@@ -297,7 +297,7 @@ export function htmlClases(datos, ahora = new Date(), pedidos = [], huecos = [],
   if (!L) {
     return `<section class="card"><h1 class="h">Clases</h1>
       <p>Todavía no llegan tus clases de Worldsacross. La tarea de cada media hora las trae desde tu Chrome; si tu computadora está prendida, aparecen solas.</p>
-      <p><a class="ub" href="${WA}" target="_blank" rel="noopener noreferrer">Abrir Worldsacross</a></p></section>`;
+      <p><a class="ub" href="${WA}" target="_blank" rel="noopener noreferrer">Abrir Worldsacross</a></p></section>${htmlTotales(A.progresoWA ? A.progresoWA() : null, ahora)}`;
   }
   const C = armarClases(L, ahora, corrimiento, pedidos, huecos);
   const s = C.semana;
@@ -362,6 +362,24 @@ export function htmlClases(datos, ahora = new Date(), pedidos = [], huecos = [],
       <p class="clHoras"><b>${esc(duracion(s.total))}</b> de conversación esta semana</p>
       <p class="small">${s.clases === 1 ? "1 clase" : s.clases + " clases"} · ${s.hechas === 1 ? "1 hecha" : s.hechas + " hechas"}${s.hablado ? ` · ${esc(duracion(s.hablado))} ya habladas` : ""}</p>
       ${C.siguiente ? `<p class="clSigue">La que sigue: <b>${esc(C.siguiente.tutor)}</b>, ${esc(cuandoLargo(C.siguiente, ahora))}${C.siguiente.tema ? ` · ${esc(C.siguiente.tema)}` : ""}</p>` : ""}
+    </section>${htmlTotales(A.progresoWA ? A.progresoWA() : null, ahora)}`;
+}
+/** La tarjeta de tus totales en Worldsacross (3-Dic-2026): clases, horas (y cuántos días seguidos son) y tutores. */
+export function htmlTotales(p, ahora = new Date()) {
+  if (!p || !Number.isFinite(p.clases) || !Number.isFinite(p.horas) || !Number.isFinite(p.tutores)) return "";
+  const n = (x) => x.toLocaleString("es-MX", { maximumFractionDigits: 1 });
+  const dias = Math.floor(p.horas / 24);
+  const leido = typeof p.leido === "string" && !isNaN(Date.parse(p.leido)) ? new Date(p.leido) : null;
+  const cuando = leido ? (mismoDia(medianoche(leido), medianoche(ahora)) ? "hoy" : `el ${DIAS_LARGOS[leido.getDay()]} ${leido.getDate()}`) + ", " + hora12(leido) : "";
+  return `
+    <section class="card clTotales" aria-label="Tus totales en Worldsacross">
+      <h2 class="h">Desde que empezaste en Worldsacross</h2>
+      <div class="clTotRejilla">
+        <div class="clTot"><span class="small">Clases tomadas</span><b>${n(p.clases)}</b></div>
+        <div class="clTot"><span class="small">Horas de clase</span><b>${n(p.horas)}</b>${dias >= 1 ? `<span class="small">más de ${dias === 1 ? "1 día" : dias + " días"} seguidos</span>` : ""}</div>
+        <div class="clTot"><span class="small">Tutores distintos</span><b>${n(p.tutores)}</b></div>
+      </div>
+      ${cuando ? `<p class="small">Según Worldsacross, ${esc(cuando)}.</p>` : ""}
     </section>`;
 }
 /** «hoy», «mañana» o «el viernes 23», para un día «2026-10-23». */

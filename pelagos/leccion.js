@@ -1,11 +1,11 @@
 // La lección: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=291e8c5011";
-import * as A from "./almacen.js?v=291e8c5011";
-import { ancho, barra, contrastesDe, esc, fecha, marca, pct, plural, titulo } from "./texto.js?v=291e8c5011";
-import { E, LOGO, P, esMovimiento, escenasPorSala, etiquetaEscena, imagenDeArriba, info, meta, movimientoEnTodo, poner, porId, porSlug, recalcular, sinMovimiento, turnoDePintar, verLlave, verNoExiste } from "./app.js?v=291e8c5011";
-import { CATEGORIAS, GRUPOS, KWIZIQ, NIVELES, vista } from "./base.js?v=291e8c5011";
-import { ambiente, escalonDeTema, fotoDeLeccion, mudo } from "./acervo.js?v=291e8c5011";
-import { botonEscena, conectarEscenas, tutoraDe } from "./tutoras.js?v=291e8c5011";
+import * as N from "./nucleo.js?v=0923999511";
+import * as A from "./almacen.js?v=0923999511";
+import { ancho, barra, contrastesDe, esc, fecha, marca, pct, plural, titulo } from "./texto.js?v=0923999511";
+import { E, LOGO, P, esMovimiento, escenasPorSala, etiquetaEscena, imagenDeArriba, info, meta, movimientoEnTodo, poner, porId, porSlug, recalcular, sinMovimiento, turnoDePintar, verLlave, verNoExiste } from "./app.js?v=0923999511";
+import { CATEGORIAS, GRUPOS, KWIZIQ, NIVELES, vista } from "./base.js?v=0923999511";
+import { ambiente, escalonDeTema, fotoDeLeccion, mudo } from "./acervo.js?v=0923999511";
+import { botonEscena, conectarEscenas, tutoraDe } from "./tutoras.js?v=0923999511";
 
 // ---------------------------------------------------------------- La lección
 
