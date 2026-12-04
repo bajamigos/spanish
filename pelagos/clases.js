@@ -30,7 +30,7 @@
 //   siguiente corrida (a los 10, 25, 40 o 55), revisa en Worldsacross las horas que le quedan a ese día (de 8 am a 4 pm,
 //   unos diez minutos) y lo contesta en clases.json: "huecosPedidos": [ { "id": "ph-…", "estado": "hecho" | "no se pudo",
 //   "nota": "…", "contestado": "…" } ], con los «libres» de ese día ya al día. Mientras tanto el día dice «Revisando…».
-import * as A from "./almacen.js?v=1881e85233";
+import * as A from "./almacen.js?v=7a3a6b8d7c";
 
 export const HORA0 = 6, HORA1 = 21, PX = 56;      // la cuadrícula: de 6 am a 9 pm, 56 px por hora
 const ATRAS = 7, ADELANTE = 13;                    // hasta dónde se puede deslizar, en días desde hoy
@@ -370,6 +370,7 @@ export function htmlTotales(p, ahora = new Date()) {
   const n = (x) => x.toLocaleString("es-MX", { maximumFractionDigits: 1 });
   const dias = Math.floor(p.horas / 24);
   const italki = Number.isFinite(p.italki) && p.italki > 0 ? p.italki : 0;      // las horas de italki (fijas: de su hoja, 3-Dic-2026)
+  const skype = Number.isFinite(p.skype) && p.skype > 0 ? p.skype : 0;         // y las de Skype (fijas, 4-Dic-2026)
   const leido = typeof p.leido === "string" && !isNaN(Date.parse(p.leido)) ? new Date(p.leido) : null;
   const cuando = leido ? (mismoDia(medianoche(leido), medianoche(ahora)) ? "hoy" : `el ${DIAS_LARGOS[leido.getDay()]} ${leido.getDate()}`) + ", " + hora12(leido) : "";
   return `
@@ -379,8 +380,10 @@ export function htmlTotales(p, ahora = new Date()) {
         <div class="clTot"><span class="small">Clases tomadas</span><b>${n(p.clases)}</b></div>
         <div class="clTot"><span class="small">Horas de clase</span><b>${n(p.horas)}</b>${dias >= 1 ? `<span class="small">más de ${dias === 1 ? "1 día" : dias + " días"} seguidos</span>` : ""}</div>
         <div class="clTot"><span class="small">Tutores distintos</span><b>${n(p.tutores)}</b></div>
-        ${italki ? `<div class="clTot"><span class="small">Horas en italki</span><b>${n(italki)}</b><span class="small">con Worldsacross: ${n(p.horas + italki)} horas con tutores</span></div>` : ""}
+        ${italki ? `<div class="clTot"><span class="small">Horas en italki</span><b>${n(italki)}</b></div>` : ""}
+        ${skype ? `<div class="clTot"><span class="small">Horas en Skype</span><b>${n(skype)}</b></div>` : ""}
       </div>
+      ${italki || skype ? `<p class="clTotSuma">En total, <b>${n(p.horas + italki + skype)} horas</b> con tutores${italki && skype ? " (Worldsacross, italki y Skype)" : italki ? " (Worldsacross e italki)" : " (Worldsacross y Skype)"}.</p>` : ""}
       ${cuando ? `<p class="small">Según Worldsacross, ${esc(cuando)}.</p>` : ""}
     </section>`;
 }

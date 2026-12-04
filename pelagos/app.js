@@ -1,22 +1,22 @@
 // Las páginas de Pelagos. Todo se arma en el navegador: no hay servidor propio.
-import * as N from "./nucleo.js?v=1881e85233";
-import * as A from "./almacen.js?v=1881e85233";
-import * as V from "./videos.js?v=1881e85233";
-import * as NB from "./nube.js?v=1881e85233";
-import * as CL from "./clases.js?v=1881e85233";
-import { abrirPractica } from "./practica.js?v=1881e85233";
-import * as F from "./fondo.js?v=1881e85233";
-import * as PD from "./podcasts.js?v=1881e85233";
-import { $, MESES, NIVELES, QUIZ, vista } from "./base.js?v=1881e85233";
-import { bancoPorTema, barra, botonTema, entradas, esBajo, esc, hueco, pct, plural, revisarVideos, tieneLoop, tieneVideo, titulo } from "./texto.js?v=1881e85233";
-import { abrirGrafica, abrirGraficaTema, abrirPalabra, activarLapices, adelanto, ambiente, bibModo, callarTodo, conectarAcervo, fijarAdelanto, fijarBibModo, fotoDeLaTarjeta, hojaV, mudo, podMinDe, portadaDelDia, renglonConLapiz, verAgregar, verClases, verLectura, verLista } from "./acervo.js?v=1881e85233";
-import { abrirGlosa, abrirHoja, ayudaLista, cerrarHoja, hoja, ponerSignoAyuda, verAyuda, verPaginaAyuda } from "./ayuda.js?v=1881e85233";
-import { acomodarBitacora, conectarMapas, tarjetaBitacora, verCalor, verMapa } from "./mapas.js?v=1881e85233";
-import { MESES_CHICOS, avanceNivel, conectarTendencias, curvaMini, curvaVocab, graficaVocab, mostrarClipPremio, prepararTendencias, refrescarMini, seccionTendencias, verBiblioteca, verNivel } from "./tendencias.js?v=1881e85233";
-import { EFECTO_MS, atlasEnQuiz, colorCss, conAtlasVisible, conectarAtlas, enPreguntaDe, estadoProyectado, fijarEnPreguntaDe, nivelDelPlan, nivelProy, pintarAtlasInicio, pintarAtlasQuiz, verFrase, verPregunta, verResultado } from "./atlas.js?v=1881e85233";
-import { leccionPintada, verLeccion } from "./leccion.js?v=1881e85233";
-import { avisoRepaso, botonesRepaso, callar, cerrarVideos, conectarTutoras, datosNube, empezarRepaso, enlaceNube, loopDeTutora, nombreCorto, nombreTutora, pararRepaso, repaso, tocarRepaso, tutoraDe, verTutora, verTutoras } from "./tutoras.js?v=1881e85233";
-import { circulosDeHoy, conectarHoy, moverNivel, panelExplica } from "./hoy.js?v=1881e85233";
+import * as N from "./nucleo.js?v=7a3a6b8d7c";
+import * as A from "./almacen.js?v=7a3a6b8d7c";
+import * as V from "./videos.js?v=7a3a6b8d7c";
+import * as NB from "./nube.js?v=7a3a6b8d7c";
+import * as CL from "./clases.js?v=7a3a6b8d7c";
+import { abrirPractica } from "./practica.js?v=7a3a6b8d7c";
+import * as F from "./fondo.js?v=7a3a6b8d7c";
+import * as PD from "./podcasts.js?v=7a3a6b8d7c";
+import { $, MESES, NIVELES, QUIZ, vista } from "./base.js?v=7a3a6b8d7c";
+import { bancoPorTema, barra, botonTema, entradas, esBajo, esc, hueco, pct, plural, revisarVideos, tieneLoop, tieneVideo, titulo } from "./texto.js?v=7a3a6b8d7c";
+import { abrirGrafica, abrirGraficaTema, abrirPalabra, activarLapices, adelanto, ambiente, bibModo, callarTodo, conectarAcervo, fijarAdelanto, fijarBibModo, fotoDeLaTarjeta, hojaV, mudo, podMinDe, portadaDelDia, renglonConLapiz, verAgregar, verClases, verLectura, verLista } from "./acervo.js?v=7a3a6b8d7c";
+import { abrirGlosa, abrirHoja, ayudaLista, cerrarHoja, hoja, ponerSignoAyuda, verAyuda, verPaginaAyuda } from "./ayuda.js?v=7a3a6b8d7c";
+import { acomodarBitacora, conectarMapas, tarjetaBitacora, verCalor, verMapa } from "./mapas.js?v=7a3a6b8d7c";
+import { MESES_CHICOS, avanceNivel, conectarTendencias, curvaMini, curvaVocab, graficaVocab, mostrarClipPremio, prepararTendencias, refrescarMini, seccionTendencias, verBiblioteca, verNivel } from "./tendencias.js?v=7a3a6b8d7c";
+import { EFECTO_MS, atlasEnQuiz, colorCss, conAtlasVisible, conectarAtlas, enPreguntaDe, estadoProyectado, fijarEnPreguntaDe, nivelDelPlan, nivelProy, pintarAtlasInicio, pintarAtlasQuiz, verFrase, verPregunta, verResultado } from "./atlas.js?v=7a3a6b8d7c";
+import { leccionPintada, verLeccion } from "./leccion.js?v=7a3a6b8d7c";
+import { avisoRepaso, botonesRepaso, callar, cerrarVideos, conectarTutoras, datosNube, empezarRepaso, enlaceNube, loopDeTutora, nombreCorto, nombreTutora, pararRepaso, repaso, tocarRepaso, tutoraDe, verTutora, verTutoras } from "./tutoras.js?v=7a3a6b8d7c";
+import { circulosDeHoy, conectarHoy, moverNivel, panelExplica } from "./hoy.js?v=7a3a6b8d7c";
 // ---- (base.js) el atajo $, la vista y los nombres fijos
 // ---------------------------------------------------------------- Lo que la página sabe
 

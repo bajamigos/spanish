@@ -1,15 +1,15 @@
 // La lista de vocabulario · Tus podcasts: sacado de app.js el 25-Oct-2026, sin cambios.
-import * as N from "./nucleo.js?v=1881e85233";
-import * as A from "./almacen.js?v=1881e85233";
-import * as CL from "./clases.js?v=1881e85233";
-import * as PD from "./podcasts.js?v=1881e85233";
-import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=1881e85233";
-import { pararRepaso, repaso } from "./tutoras.js?v=1881e85233";
-import { $, MESES, NIVELES, vista } from "./base.js?v=1881e85233";
-import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=1881e85233";
-import { fechaTip } from "./tendencias.js?v=1881e85233";
-import { cerrarHoja } from "./ayuda.js?v=1881e85233";
-import { MESES_CORTOS } from "./mapas.js?v=1881e85233";
+import * as N from "./nucleo.js?v=7a3a6b8d7c";
+import * as A from "./almacen.js?v=7a3a6b8d7c";
+import * as CL from "./clases.js?v=7a3a6b8d7c";
+import * as PD from "./podcasts.js?v=7a3a6b8d7c";
+import { E, ESCUCHA, P, colorTarjeta, conFondo, diaLargo, fondoDelDia, fotosVocab, guardado, guardar, info, ir, mazo, meta, pintar, poner, porId, recalcular, tarjetas, vestir } from "./app.js?v=7a3a6b8d7c";
+import { pararRepaso, repaso } from "./tutoras.js?v=7a3a6b8d7c";
+import { $, MESES, NIVELES, vista } from "./base.js?v=7a3a6b8d7c";
+import { ancho, barra, cuando, entradas, esc, fecha, fechaCorta, marcas, pct, plural, titulo } from "./texto.js?v=7a3a6b8d7c";
+import { fechaTip } from "./tendencias.js?v=7a3a6b8d7c";
+import { cerrarHoja } from "./ayuda.js?v=7a3a6b8d7c";
+import { MESES_CORTOS } from "./mapas.js?v=7a3a6b8d7c";
 
 // ---------------------------------------------------------------- La lista de vocabulario
 
